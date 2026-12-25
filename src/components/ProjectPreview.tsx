@@ -57,9 +57,11 @@ const ProjectPreview = ({
           <Image
             src={image}
             alt={`${title} screenshot`}
-            sizes="(max-width: 1100px) 100vw, 1100px"
+            sizes="(min-width: 1920px) 1920px, 100vw"
             placeholder="blur"
-            className="h-auto max-h-[85dvh] w-auto max-w-[min(1100px,calc(100vw-3rem))] rounded-xl object-contain"
+            // As large as the window allows: 3rem is the dialog's padding plus the frame's, and the
+            // screenshots are 2:1, so the height caps the width at twice itself.
+            className="h-auto w-[min(1920px,calc(100vw-3rem),calc(200dvh-6rem))] rounded-xl"
           />
           <button
             type="button"
