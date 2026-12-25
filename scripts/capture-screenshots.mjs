@@ -26,10 +26,10 @@ const VIEWPORT = { width: 1920, height: 960 };
 // How far a channel (0-255) can drift before a pixel counts as changed: more than compression
 // noise and anti-aliasing, less than any real edge.
 const PIXEL_TOLERANCE = 32;
-// A screenshot is only replaced when more of it than this changed, so a clock or a date on the
-// page doesn't make a new commit every day: on nodrift, any two days differ by under 1%, while
-// recolouring its main button changes about 4%.
-const MIN_CHANGE = 0.015;
+// A screenshot is only replaced when more of it than this changed. Low enough to catch a new logo,
+// which was 0.6% of nodrift, and above the 0.1% or so that untouched pages vary by. A page with a
+// clock or a date on it varies by more than that, so it needs a fixed time (`now` in its capture).
+const MIN_CHANGE = 0.002;
 // If one of these fails, the page doesn't look as it should.
 const NEEDED = new Set(["stylesheet", "script", "font", "image"]);
 
@@ -63,7 +63,7 @@ await browser.close();
 
 async function screenshot(
   url,
-  { colorScheme = "light", wake, localStorage, waitFor, clicks = [], randomSeed = 0 } = {},
+  { colorScheme = "light", now, wake, localStorage, waitFor, clicks = [], randomSeed = 0 } = {},
 ) {
   if (wake) await wakeUp(wake);
   // Dhaka time, so clocks on the page read as they do for the owner.
@@ -74,6 +74,8 @@ async function screenshot(
     await context.addInitScript(sameRandom, randomSeed);
     if (localStorage) await context.addInitScript(seed, localStorage);
     const page = await context.newPage();
+    // Only the date stands still: timers keep running, so the page loads as usual.
+    if (now) await page.clock.setFixedTime(new Date(now));
     const failed = [];
     const check = (request) => NEEDED.has(request.resourceType()) && failed.push(request.url());
     // An abort is the page's own doing, like a prefetch it no longer needs.

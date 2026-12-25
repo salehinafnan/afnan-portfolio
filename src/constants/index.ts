@@ -181,6 +181,9 @@ export type Project = {
   // How that script loads the site.
   capture?: {
     colorScheme?: "light" | "dark";
+    // The time the page thinks it is, for one that shows a clock or a date. Otherwise every run
+    // would find a change.
+    now?: string;
     // A backend that sleeps when idle, woken before the page loads.
     wake?: string;
     // Set before the page loads, e.g. sample data for an app that starts empty.
@@ -207,7 +210,8 @@ export const PROJECTS: Project[] = [
     image: nodrift,
     live: "https://nodrift.vercel.app/",
     source: "https://github.com/salehinafnan/nodrift",
-    capture: { colorScheme: "dark" },
+    // A Monday morning, so the week starts out empty and on pace.
+    capture: { colorScheme: "dark", now: "2026-12-21T10:00:00+06:00" },
   },
   {
     title: "IELTS Master BD",
