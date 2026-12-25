@@ -25,6 +25,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # The runner has no font with ﷺ, which would show as an empty box on the Dua Web App.
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-core
       # Uses the runner's own Google Chrome.
       - run: npm run screenshots
       # Also runs when one site failed, so the others still get their new screenshots.
