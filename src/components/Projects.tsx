@@ -4,8 +4,7 @@ import { PROJECTS, REPOSITORIES, SOCIAL_LINKS, type Project } from "../constants
 import ProjectPreview from "./ProjectPreview";
 import SectionHeading from "./SectionHeading";
 
-const pill =
-  "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors";
+const pill = "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors";
 
 const ProjectLinks = ({ project }: { project: Project }) => (
   <div className="mt-6 flex flex-wrap gap-2">
@@ -20,15 +19,17 @@ const ProjectLinks = ({ project }: { project: Project }) => (
         <FiArrowUpRight aria-hidden="true" className="size-3.5" />
       </a>
     )}
-    <a
-      href={project.source}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`${pill} border-line-2 text-fg-2 hover:border-line-3 hover:text-fg-1`}
-    >
-      <FaGithub aria-hidden="true" className="size-3.5" />
-      Source<span className="sr-only">: {project.title}</span>
-    </a>
+    {project.source && (
+      <a
+        href={project.source}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`${pill} border-line-2 text-fg-2 hover:border-line-3 hover:text-fg-1`}
+      >
+        <FaGithub aria-hidden="true" className="size-3.5" />
+        Source<span className="sr-only">: {project.title}</span>
+      </a>
+    )}
   </div>
 );
 
@@ -42,38 +43,41 @@ const TechTags = ({ technologies }: { technologies: string[] }) => (
   </ul>
 );
 
-const Projects = () => {
-  const [featured, ...rest] = PROJECTS;
+// How many projects, from the start of the list, get a full-width card.
+const FEATURED = 2;
 
+const Projects = () => {
   return (
     <section id="projects" aria-labelledby="projects-heading" className="py-16 sm:py-20">
       <SectionHeading id="projects-heading">Projects</SectionHeading>
 
       <ul className="mx-auto grid max-w-6xl grid-cols-1 gap-8 md:grid-cols-2 lg:gap-12">
-        <li data-reveal className="md:col-span-2">
-          <article className="glass-card group flex h-full flex-col overflow-hidden rounded-3xl transition-shadow duration-500 hover:shadow-(--card-glow) xl:flex-row">
-            {/* The screenshot has black margins, so a black panel lets it sit centred at any card height. */}
-            <div className="bg-black xl:flex xl:w-[56%] xl:shrink-0 xl:items-center">
-              <ProjectPreview
-                image={featured.image}
-                title={featured.title}
-                sizes="(min-width: 1280px) 646px, (min-width: 1152px) 1152px, 100vw"
-              />
-            </div>
-            <div className="flex grow flex-col p-6 sm:p-8 xl:justify-center xl:p-10">
-              <h3 className="mb-3 text-[1.75rem] leading-none font-medium tracking-[-0.02em] text-fg-1 sm:text-[2rem]">
-                {featured.title}
-              </h3>
-              <p className="mb-6 max-w-2xl text-[0.9375rem] leading-relaxed text-pretty text-fg-3">
-                {featured.description}
-              </p>
-              <TechTags technologies={featured.technologies} />
-              <ProjectLinks project={featured} />
-            </div>
-          </article>
-        </li>
+        {PROJECTS.slice(0, FEATURED).map((project) => (
+          <li key={project.title} data-reveal className="md:col-span-2">
+            <article className="glass-card group flex h-full flex-col overflow-hidden rounded-3xl transition-shadow duration-500 hover:shadow-(--card-glow) xl:flex-row">
+              {/* The screenshot has black margins, so a black panel lets it sit centred at any card height. */}
+              <div className="bg-black xl:flex xl:w-[56%] xl:shrink-0 xl:items-center">
+                <ProjectPreview
+                  image={project.image}
+                  title={project.title}
+                  sizes="(min-width: 1280px) 646px, (min-width: 1152px) 1152px, 100vw"
+                />
+              </div>
+              <div className="flex grow flex-col p-6 sm:p-8 xl:justify-center xl:p-10">
+                <h3 className="mb-3 text-[1.75rem] leading-none font-medium tracking-[-0.02em] text-fg-1 sm:text-[2rem]">
+                  {project.title}
+                </h3>
+                <p className="mb-6 max-w-2xl text-[0.9375rem] leading-relaxed text-pretty text-fg-3">
+                  {project.description}
+                </p>
+                <TechTags technologies={project.technologies} />
+                <ProjectLinks project={project} />
+              </div>
+            </article>
+          </li>
+        ))}
 
-        {rest.map((project, index) => (
+        {PROJECTS.slice(FEATURED).map((project, index) => (
           <li
             key={project.title}
             data-reveal

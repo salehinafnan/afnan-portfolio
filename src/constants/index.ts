@@ -2,6 +2,7 @@ import type { StaticImageData } from "next/image";
 import anxietyDetection from "../assets/projects/anxiety-detection.webp";
 import blockGraph from "../assets/projects/block-graph.webp";
 import duaWebApp from "../assets/projects/dua-web-app.webp";
+import ieltsMasterBd from "../assets/projects/ielts-master-bd.webp";
 import nodrift from "../assets/projects/nodrift.webp";
 import phoneStore from "../assets/projects/phone-store.webp";
 import sepia from "../assets/projects/sepia.webp";
@@ -175,7 +176,8 @@ export type Project = {
   // live project can start with any picture here until the next run replaces it.
   image: StaticImageData;
   live?: string;
-  source: string;
+  // Left out when the repository is private.
+  source?: string;
   // How that script loads the site.
   capture?: {
     colorScheme?: "light" | "dark";
@@ -195,7 +197,7 @@ export type Project = {
 // The date `days` from today in Dhaka, as YYYY-MM-DD.
 const dueIn = (days: number) => new Date(Date.now() + days * 864e5).toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" });
 
-// Showcased with a screenshot. The first one is featured full width.
+// Showcased with a screenshot. The first two are featured full width.
 export const PROJECTS: Project[] = [
   {
     title: "nodrift",
@@ -205,6 +207,15 @@ export const PROJECTS: Project[] = [
     image: nodrift,
     live: "https://nodrift.vercel.app/",
     source: "https://github.com/salehinafnan/nodrift",
+    capture: { colorScheme: "dark" },
+  },
+  {
+    title: "IELTS Master BD",
+    description:
+      "A computer-delivered IELTS practice platform for students in Bangladesh, with timed Listening, Reading, Writing and Speaking mock tests on a screen modelled on the real exam. Reading has a split-screen passage, right-click highlighting and sticky notes, and answers are saved in the browser so a test survives a power cut. Google Gemini estimates a band for each Writing criterion and for recorded Speaking interviews, and short lessons target the mistakes Bangla speakers often make.",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Zustand", "Gemini API"],
+    image: ieltsMasterBd,
+    live: "https://ieltsmasterbd.vercel.app/",
     capture: { colorScheme: "dark" },
   },
   {
