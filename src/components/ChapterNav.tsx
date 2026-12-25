@@ -94,7 +94,9 @@ const ChapterNav = () => {
       data-open={open || undefined}
       className="chapters"
       onBlur={(event) => {
-        if (open && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+        // Safari doesn't focus a pressed link, so focus goes nowhere (null) between the press and
+        // the click. Closing then would hide the list before the click lands on it.
+        if (open && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
       }}
     >
       <button
